@@ -1,0 +1,85 @@
+#include<stdio.h>
+#include<string.h>
+
+int main()
+{
+    int i, j, divlen, datalen;
+    char data[200], div[30], temp[200], quot[200], rem[200], div1[30];
+
+    printf("enter data:");
+    gets(data);
+
+    printf("enter divisor:");
+    gets(div);
+
+    divlen = strlen(div);
+    datalen = strlen(data);
+
+    strcpy(div1, div);
+
+    // Append zeros to data
+    for (i = 0; i < divlen - 1; i++)
+        data[datalen + i] = '0';
+
+    data[datalen + divlen - 1] = '\0';
+
+    // Copy initial bits to temp
+    for (i = 0; i < divlen; i++)
+        temp[i] = data[i];
+
+    // Division process
+    for (i = 0; i < datalen; i++)
+    {
+        quot[i] = temp[0];
+
+        // If temp starts with 0 → XOR with zeros
+        if (quot[i] == '0')
+        {
+            for (j = 0; j < divlen; j++)
+                div[j] = '0';
+        }
+        // Else use divisor
+        else
+        {
+            for (j = 0; j < divlen; j++)
+                div[j] = div1[j];
+        }
+
+        // XOR operation
+        for (j = 1; j < divlen; j++)
+        {
+            if (temp[j] == div[j])
+                rem[j - 1] = '0';
+            else
+                rem[j - 1] = '1';
+        }
+
+        // Bring next bit down
+        rem[divlen - 1] = data[i + divlen];
+
+        // Move remainder to temp
+        for (j = 0; j < divlen; j++)
+            temp[j] = rem[j];
+    }
+
+    // Final remainder
+    for (i = 0; i < divlen - 1; i++)
+        rem[i] = temp[i];
+
+    // Output
+    printf("\nquotient is:");
+    for (i = 0; i < datalen; i++)
+        printf("%c", quot[i]);
+
+    printf("\nremainder is:");
+    for (i = 0; i < divlen - 1; i++)
+        printf("%c", rem[i]);
+
+    printf("\nfinal data is:");
+    for (i = 0; i < datalen; i++)
+        printf("%c", data[i]);
+    for (i = 0; i < divlen - 1; i++)
+        printf("%c", rem[i]);
+
+    return 0;
+}

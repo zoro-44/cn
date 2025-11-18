@@ -1,0 +1,50 @@
+#include<stdio.h>
+#include<string.h>
+
+int main()
+{
+    char data[100], frame[200];
+    char flag[4] = {'f','l','a','g'};
+    int i, j = 0, n;
+
+    printf("enter input string:\n");
+    gets(data);
+
+    n = strlen(data);
+
+    // Add starting flag
+    for(i = 0; i < 4; i++)
+        frame[j++] = flag[i];
+
+    // Stuffing
+    for(i = 0; i < n; i++)
+    {
+        // Check for "flag"
+        if(data[i]=='f' && data[i+1]=='l' && data[i+2]=='a' && data[i+3]=='g')
+        {
+            frame[j++]='e';
+            frame[j++]='s';
+            frame[j++]='c';
+        }
+        // Check for "esc"
+        else if(data[i]=='e' && data[i+1]=='s' && data[i+2]=='c')
+        {
+            frame[j++]='e';
+            frame[j++]='s';
+            frame[j++]='c';
+        }
+
+        frame[j++] = data[i];  // copy character
+    }
+
+    // Add ending flag
+    for(i = 0; i < 4; i++)
+        frame[j++] = flag[i];
+
+    frame[j] = '\0';
+
+    printf("string after stuffing is \n");
+    puts(frame);
+
+    return 0;
+}

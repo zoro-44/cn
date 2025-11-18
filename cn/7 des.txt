@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define MAX_LENGTH 50
+int main() {
+    int i, kl;
+    char cipher[MAX_LENGTH], plain[MAX_LENGTH];
+    char key[MAX_LENGTH];
+    // Prompt for plain text input
+    printf("Enter plain text: ");
+    if (fgets(plain, MAX_LENGTH, stdin) == NULL) {
+        perror("Error reading plain text");
+        return EXIT_FAILURE;
+    }
+    // Remove newline character if present
+    plain[strcspn(plain, "\n")] = '\0';
+    // Prompt for key input
+    printf("Enter the encryption key: ");
+    if (fgets(key, MAX_LENGTH, stdin) == NULL) {
+        perror("Error reading key");
+        return EXIT_FAILURE;
+    }
+    // Remove newline character if present
+    key[strcspn(key, "\n")] = '\0';
+    kl = strlen(key);
+    // Encrypting
+    for (i = 0; plain[i] != '\0'; i++) {
+        cipher[i] = plain[i] ^ key[i % kl]; // Using key cyclically
+    }
+    cipher[i] = '\0';
+    // Display encrypted text
+    printf("Encrypted text is: ");
+    puts(cipher);
+    // Decrypting
+    printf("Decrypted text is: ");
+    for (i = 0; cipher[i] != '\0'; i++) {
+        plain[i] = cipher[i] ^ key[i % kl]; // Using key cyclically
+    }
+    plain[i] = '\0'; // Fixing the end of the string
+    puts(plain);
+    return 0;
+}
+

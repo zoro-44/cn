@@ -1,0 +1,58 @@
+#include <stdio.h>
+
+int main() {
+    int path[10][10], a[10][10], t[10];
+    int i, j, s, p, st, ed, stp, edp, min, index;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &s);
+
+    st = 1;       // source node
+    ed = s;       // destination node
+
+    printf("Enter the cost matrix\n");
+    for (i = 1; i <= s; i++) {
+        for (j = 1; j <= s; j++) {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    printf("Enter the num of path\n");
+    scanf("%d", &p);
+
+    printf("Enter possible paths\n");
+    for (i = 1; i <= p; i++) {
+        t[i] = 0;
+        stp = st;
+        for (j = 1; j <= s; j++) {
+            scanf("%d", &path[i][j]);
+            edp = path[i][j];
+            t[i] = t[i] + a[stp][edp];
+            if (edp == ed) {
+                break;
+            } else {
+                stp = edp;
+            }
+        }
+    }
+
+    min = t[1];
+    index = 1;
+
+    for (i = 1; i <= p; i++) {
+        if (min > t[i]) {
+            index = i;
+            min = t[i];
+        }
+    }
+
+    printf("Minimum cost: %d\n", min);
+    printf("Minimum cost path\n");
+    for (i = 1; i <= s; i++) {
+        printf("-->%d", path[index][i]);
+        if (path[index][i] == ed) break;
+    }
+    printf("\n");
+
+    return 0;
+}
